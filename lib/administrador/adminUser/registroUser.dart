@@ -27,6 +27,7 @@ class _NuevoUsuarioState extends State<NuevoUsuario> {
   final TextEditingController nombre = TextEditingController();
   final TextEditingController apellidoPaterno = TextEditingController();
   final TextEditingController apellidoMaterno = TextEditingController();
+  final TextEditingController telefono = TextEditingController();
   final TextEditingController pass = TextEditingController();
   final TextEditingController pass2 = TextEditingController();
 
@@ -62,6 +63,10 @@ class _NuevoUsuarioState extends State<NuevoUsuario> {
   @override
   void dispose() {
     usuarios.dispose();
+    nombre.dispose();
+    apellidoPaterno.dispose();
+    apellidoMaterno.dispose();
+    telefono.dispose();
     pass.dispose();
     pass2.dispose();
     super.dispose();
@@ -83,6 +88,7 @@ class _NuevoUsuarioState extends State<NuevoUsuario> {
         nombre.text.trim(),
         apellidoPaterno.text.trim(),
         apellidoMaterno.text.trim(),
+        telefono.text.trim(),
       );
 
       if (!mounted) return;
@@ -277,6 +283,39 @@ class _NuevoUsuarioState extends State<NuevoUsuario> {
                               final value = (v ?? '').trim();
                               if (value.isEmpty) {
                                 return 'Ingresa un apellido materno';
+                              }
+                              return null;
+                            },
+                          ),
+
+                          const SizedBox(height: 12),
+
+                          // NUMERO TELEFONICO
+                          TextFormField(
+                            controller: telefono,
+                            maxLength: 12,
+                            keyboardType: TextInputType.phone,
+                            textInputAction: TextInputAction.next,
+                            decoration: InputDecoration(
+                              counterText: "",
+                              labelText:
+                                  "Número Telefónico con codigo de pais ejemplo 52)",
+                              hintText: "Ej: 521234567890",
+                              prefixIcon: const Icon(Icons.phone),
+                              border: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(14),
+                              ),
+                            ),
+                            validator: (v) {
+                              final value = (v ?? '').trim();
+                              if (value.isEmpty) {
+                                return 'Ingresa un número telefónico';
+                              }
+                              if (value.length != 12) {
+                                return 'Debe tener 12 dígitos';
+                              }
+                              if (!RegExp(r'^[0-9]+$').hasMatch(value)) {
+                                return 'Solo números';
                               }
                               return null;
                             },

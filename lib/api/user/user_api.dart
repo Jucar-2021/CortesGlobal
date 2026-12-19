@@ -12,6 +12,7 @@ class UserApi {
     String nombre,
     String apellidoPaterno,
     String apellidoMaterno,
+    String telefono,
   ) async {
     await api.postJson('User/registrar.php', {
       'usuario': usuario,
@@ -19,6 +20,7 @@ class UserApi {
       'nombre': nombre,
       'apellidoPaterno': apellidoPaterno,
       'apellidoMaterno': apellidoMaterno,
+      'numeroCel': telefono,
     });
     return true;
   }
