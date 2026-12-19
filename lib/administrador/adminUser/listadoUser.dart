@@ -326,8 +326,8 @@ class _CambiarPasswordDialogState extends State<CambiarPasswordDialog> {
       return;
     }
 
-    if (pass.length < 4) {
-      _mostrarMensaje('La contraseña debe tener mínimo 4 caracteres');
+    if (pass.length < 5) {
+      _mostrarMensaje('La contraseña debe tener mínimo 5 caracteres');
       return;
     }
 
