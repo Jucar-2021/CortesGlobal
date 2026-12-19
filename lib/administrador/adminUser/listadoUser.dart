@@ -88,17 +88,19 @@ class _UsuariosManejoState extends State<UsuariosManejo> {
     }
   }
 
-  Future<void> _abrirDialogoPassword(int idUsuario) async {
+  Future<void> _abrirDialogoPassword(int idUsuario, String nombre) async {
     final nuevaPass = await showDialog<String>(
       context: context,
       barrierDismissible: false,
-      builder: (_) => const CambiarPasswordDialog(),
+      builder: (_) => CambiarPasswordDialog(nombre: nombre),
     );
 
     if (nuevaPass != null && nuevaPass.isNotEmpty) {
       await _updatePassword(idUsuario, nuevaPass);
     }
   }
+
+  Future<void> _actualizarDatos(int idUsuario) async {}
 
   String _nombreCompleto(Map<String, dynamic> usuario) {
     return [
@@ -206,23 +208,68 @@ class _UsuariosManejoState extends State<UsuariosManejo> {
                           ),
                         ),
                         trailing: Container(
+                          padding: const EdgeInsets.all(4),
                           decoration: BoxDecoration(
-                            color: Colors.orange.shade50,
-                            borderRadius: BorderRadius.circular(12),
-                            border: Border.all(color: Colors.orange.shade200),
+                            color: Colors.blueGrey.shade50,
+                            borderRadius: BorderRadius.circular(14),
+                            border: Border.all(color: Colors.blueGrey.shade100),
                           ),
-                          child: IconButton(
-                            tooltip: 'Cambiar contraseña',
-                            icon: const Icon(Icons.key, color: Colors.orange),
-                            onPressed: () {
-                              final idUsuario = int.tryParse(
-                                usuario['idUsuario'].toString(),
-                              );
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            crossAxisAlignment: CrossAxisAlignment.center,
+                            children: [
+                              // Cambiar contraseña
+                              IconButton(
+                                tooltip: 'Cambiar contraseña',
+                                style: IconButton.styleFrom(
+                                  backgroundColor: Colors.orange.shade100,
+                                  foregroundColor: Colors.orange.shade900,
+                                  minimumSize: const Size(40, 40),
+                                  padding: const EdgeInsets.all(8),
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(10),
+                                  ),
+                                ),
+                                icon: const Icon(Icons.key_rounded, size: 24),
+                                onPressed: () {
+                                  final idUsuario = int.tryParse(
+                                    usuario['idUsuario'].toString(),
+                                  );
+                                  final nombre = usuario['nombre'].toString();
 
-                              if (idUsuario != null) {
-                                _abrirDialogoPassword(idUsuario);
-                              }
-                            },
+                                  if (idUsuario != null) {
+                                    _abrirDialogoPassword(idUsuario, nombre);
+                                  }
+                                },
+                              ),
+
+                              const SizedBox(width: 6),
+
+                              // Actualizar datos
+                              IconButton(
+                                tooltip: 'Actualizar datos',
+                                style: IconButton.styleFrom(
+                                  backgroundColor: Colors.blue.shade100,
+                                  foregroundColor: Colors.blue.shade800,
+                                  minimumSize: const Size(40, 40),
+                                  padding: const EdgeInsets.all(8),
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(10),
+                                  ),
+                                ),
+                                icon: const Icon(Icons.edit_outlined, size: 24),
+                                onPressed: () {
+                                  final idUsuario = int.tryParse(
+                                    usuario['idUsuario'].toString(),
+                                  );
+
+                                  if (idUsuario != null) {
+                                    _actualizarDatos(idUsuario);
+                                  }
+                                },
+                              ),
+                            ],
                           ),
                         ),
                       ),
@@ -250,7 +297,8 @@ class _UsuariosManejoState extends State<UsuariosManejo> {
 }
 
 class CambiarPasswordDialog extends StatefulWidget {
-  const CambiarPasswordDialog({super.key});
+  final String nombre;
+  const CambiarPasswordDialog({super.key, required this.nombre});
 
   @override
   State<CambiarPasswordDialog> createState() => _CambiarPasswordDialogState();
@@ -301,11 +349,11 @@ class _CambiarPasswordDialogState extends State<CambiarPasswordDialog> {
   Widget build(BuildContext context) {
     return AlertDialog(
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
-      title: const Row(
+      title: Row(
         children: [
           Icon(Icons.key, color: Color(0xFF1565C0)),
           SizedBox(width: 8),
-          Text('Cambiar contraseña'),
+          Text('Cambio contraseña: \n ${widget.nombre}'),
         ],
       ),
       content: Column(
@@ -348,7 +396,7 @@ class _CambiarPasswordDialogState extends State<CambiarPasswordDialog> {
           const Align(
             alignment: Alignment.centerLeft,
             child: Text(
-              'Mínimo 4 caracteres',
+              'Mínimo 5 caracteres',
               style: TextStyle(fontSize: 12, color: Colors.grey),
             ),
           ),
