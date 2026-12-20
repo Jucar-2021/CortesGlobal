@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 import '../api/consumoPHP.dart';
 import '../api/documentos/registroDoc_api.dart';
@@ -57,7 +57,6 @@ class _RegistroDocumentosPageState extends State<RegistroDocumentosPage> {
     _items.add(_nuevoItemVacio());
     banco = widget.banco;
     _cargarDatosIniciales();
-
   }
 
   @override
@@ -128,8 +127,9 @@ class _RegistroDocumentosPageState extends State<RegistroDocumentosPage> {
       if (!mounted) return;
       _errorCarga = 'Error al cargar registros: $e';
     } finally {
-      if (!mounted) return;
-      setState(() => _cargando = false);
+      if (mounted) {
+        setState(() => _cargando = false);
+      }
     }
   }
 

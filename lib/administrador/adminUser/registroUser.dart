@@ -1,6 +1,6 @@
 import 'package:flutter/services.dart';
 import '../../api/consumoPHP.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../api/user/user_api.dart';
 import '../../administrador/authServise/authServise.dart';
 
@@ -111,8 +111,9 @@ class _NuevoUsuarioState extends State<NuevoUsuario> {
         context,
       ).showSnackBar(SnackBar(content: Text('Error reg: $e')));
     } finally {
-      if (!mounted) return;
-      setState(() => _registrando = false);
+      if (mounted) {
+        setState(() => _registrando = false);
+      }
     }
   }
 

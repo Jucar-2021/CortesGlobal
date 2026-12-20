@@ -1,5 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
+
 import '../api/consumoPHP.dart';
 import '../datosCorte.dart';
 import '../api/cortes/manejoCortes_api.dart';
@@ -277,7 +278,11 @@ class _IngresoState extends State<Ingreso> {
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-            colors: [cs.primary.withOpacity(0.12), cs.surface, cs.surface],
+            colors: [
+              cs.primary.withValues(alpha: 0.12),
+              cs.surface,
+              cs.surface,
+            ],
           ),
         ),
         child: SafeArea(
@@ -311,7 +316,7 @@ class _IngresoState extends State<Ingreso> {
                         "Elige la fecha que vas a capturar para continuar.",
                         style: TextStyle(
                           fontSize: 13,
-                          color: cs.onSurface.withOpacity(0.65),
+                          color: cs.onSurface.withValues(alpha: 0.65),
                         ),
                       ),
                     ),
@@ -363,12 +368,13 @@ class _IngresoState extends State<Ingreso> {
                             ),
                             const SizedBox(height: 6),
 
-                            Container(
-                              decoration: BoxDecoration(
-                                color: cs.surface,
+                            Material(
+                              color: cs.surface,
+                              shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(14),
-                                border: Border.all(color: cs.outlineVariant),
+                                side: BorderSide(color: cs.outlineVariant),
                               ),
+                              clipBehavior: Clip.antiAlias,
                               child: Column(
                                 children: [
                                   RadioListTile<String>(
@@ -437,8 +443,7 @@ class _IngresoState extends State<Ingreso> {
                       "Consejo: si capturas siempre al cierre, elige la fecha del día enque abriste turno.",
                       style: TextStyle(
                         fontSize: 12,
-                        // ignore: deprecated_member_use
-                        color: cs.onSurface.withOpacity(0.55),
+                        color: cs.onSurface.withValues(alpha: 0.55),
                       ),
                       textAlign: TextAlign.center,
                     ),

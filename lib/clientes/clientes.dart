@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 import '../api/consumoPHP.dart';
 import '../api/client/clientes_api.dart';
@@ -79,8 +79,10 @@ class _ClientesCapturaPageState extends State<ClientesCapturaPage> {
     );
   }
 
-  _ClientesItem _itemDesdeBD(
-      {required int idCliente, required double importe}) {
+  _ClientesItem _itemDesdeBD({
+    required int idCliente,
+    required double importe,
+  }) {
     return _ClientesItem(
       idCliente: idCliente,
       controller: TextEditingController(text: importe.toStringAsFixed(2)),
@@ -95,8 +97,7 @@ class _ClientesCapturaPageState extends State<ClientesCapturaPage> {
         idCliente: idCliente,
         idUsuario: idUsuario,
         fecha: fecha,
-        turno:
-            turno, // nuevo campo para compatibilidad con tu función actual
+        turno: turno, // nuevo campo para compatibilidad con tu función actual
       );
 
       if (!mounted) return;
@@ -128,8 +129,9 @@ class _ClientesCapturaPageState extends State<ClientesCapturaPage> {
       if (!mounted) return;
       _errorCarga = 'Error al cargar clientes: $e';
     } finally {
-      if (!mounted) return;
-      setState(() => _cargando = false);
+      if (mounted) {
+        setState(() => _cargando = false);
+      }
     }
   }
 
@@ -192,8 +194,7 @@ class _ClientesCapturaPageState extends State<ClientesCapturaPage> {
       razonSocial: razonSocial,
       fecha: fecha,
       importes: importes,
-      turno:
-          turno, // nuevo campo para compatibilidad con tu función actual
+      turno: turno, // nuevo campo para compatibilidad con tu función actual
     );
   }
 
@@ -204,8 +205,8 @@ class _ClientesCapturaPageState extends State<ClientesCapturaPage> {
       razonSocial: razonSocial,
       fecha: fecha,
       importes: importes,
-      turno: widget
-          .turno, // nuevo campo para compatibilidad con tu función actual
+      turno:
+          widget.turno, // nuevo campo para compatibilidad con tu función actual
     );
   }
 
@@ -244,7 +245,8 @@ class _ClientesCapturaPageState extends State<ClientesCapturaPage> {
 
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-            content: Text('Error al registrar importes de $razonSocial: $e')),
+          content: Text('Error al registrar importes de $razonSocial: $e'),
+        ),
       );
     }
   }
@@ -291,14 +293,17 @@ class _ClientesCapturaPageState extends State<ClientesCapturaPage> {
       _recalcularTotal();
     } catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Error al eliminar: $e')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('Error al eliminar: $e')));
     }
   }
 
-  final NumberFormat _currencyFormat =
-      NumberFormat.currency(locale: 'en_US', symbol: '\$', decimalDigits: 2);
+  final NumberFormat _currencyFormat = NumberFormat.currency(
+    locale: 'en_US',
+    symbol: '\$',
+    decimalDigits: 2,
+  );
 
   String _fmt(double valor) {
     return _currencyFormat.format(valor);
@@ -312,9 +317,9 @@ class _ClientesCapturaPageState extends State<ClientesCapturaPage> {
 
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (!mounted) return;
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(mensaje)),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(mensaje)));
       });
     }
 
@@ -325,10 +330,7 @@ class _ClientesCapturaPageState extends State<ClientesCapturaPage> {
           children: [
             Text(
               razonSocial,
-              style: const TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.bold,
-              ),
+              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
             ),
           ],
         ),
@@ -346,7 +348,6 @@ class _ClientesCapturaPageState extends State<ClientesCapturaPage> {
                         padding: const EdgeInsets.fromLTRB(12, 12, 12, 0),
                         child: Column(
                           children: [
-
                             Expanded(
                               child: ListView.builder(
                                 padding: const EdgeInsets.only(bottom: 12),
@@ -368,10 +369,10 @@ class _ClientesCapturaPageState extends State<ClientesCapturaPage> {
                                             controller: item.controller,
                                             focusNode: item.focusNode,
                                             enabled: !_guardando,
-                                            keyboardType: const TextInputType
-                                                .numberWithOptions(
-                                              decimal: true,
-                                            ),
+                                            keyboardType:
+                                                const TextInputType.numberWithOptions(
+                                                  decimal: true,
+                                                ),
                                             textInputAction: action,
                                             decoration: InputDecoration(
                                               labelText: 'Baucher ${index + 1}',
@@ -381,9 +382,9 @@ class _ClientesCapturaPageState extends State<ClientesCapturaPage> {
                                               ),
                                               contentPadding:
                                                   const EdgeInsets.symmetric(
-                                                horizontal: 14,
-                                                vertical: 14,
-                                              ),
+                                                    horizontal: 14,
+                                                    vertical: 14,
+                                                  ),
                                             ),
                                             onChanged: (value) =>
                                                 _onChangedCampo(index, value),
@@ -395,8 +396,9 @@ class _ClientesCapturaPageState extends State<ClientesCapturaPage> {
                                         Container(
                                           decoration: BoxDecoration(
                                             color: Colors.red.withOpacity(0.08),
-                                            borderRadius:
-                                                BorderRadius.circular(10),
+                                            borderRadius: BorderRadius.circular(
+                                              10,
+                                            ),
                                           ),
                                           child: Focus(
                                             canRequestFocus: false,
@@ -409,8 +411,9 @@ class _ClientesCapturaPageState extends State<ClientesCapturaPage> {
                                               ),
                                               onPressed: _guardando
                                                   ? null
-                                                  : () =>
-                                                      _eliminarRegistro(index),
+                                                  : () => _eliminarRegistro(
+                                                      index,
+                                                    ),
                                             ),
                                           ),
                                         ),
@@ -459,8 +462,12 @@ class _ClientesCapturaPageState extends State<ClientesCapturaPage> {
                                 color: const Color.fromARGB(255, 192, 234, 255),
                                 borderRadius: BorderRadius.circular(14),
                                 border: Border.all(
-                                  color: const Color.fromARGB(255, 2, 92, 219)
-                                      .withOpacity(0.20),
+                                  color: const Color.fromARGB(
+                                    255,
+                                    2,
+                                    92,
+                                    219,
+                                  ).withOpacity(0.20),
                                 ),
                               ),
                               child: Row(

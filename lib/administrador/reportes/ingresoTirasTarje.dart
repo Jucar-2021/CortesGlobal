@@ -1,5 +1,5 @@
 import '../../api/documentos/registroRepo_api.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 import '../../api/documentos/registroDoc_api.dart';
 import '../../api/consumoPHP.dart';
