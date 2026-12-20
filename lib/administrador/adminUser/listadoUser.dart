@@ -3,6 +3,7 @@ import '../adminUser/registroUser.dart';
 import 'listadoAdmin.dart';
 import '../../api/user/adminUser_api.dart';
 import '../../api/consumoPHP.dart';
+import 'editUser.dart';
 
 class UsuariosManejo extends StatefulWidget {
   const UsuariosManejo({super.key});
@@ -100,7 +101,29 @@ class _UsuariosManejoState extends State<UsuariosManejo> {
     }
   }
 
-  Future<void> _actualizarDatos(int idUsuario) async {}
+  Future<void> _actualizarDatos(
+    int idUsuario,
+    String usuario,
+    String nombre,
+    String apellidoPaterno,
+    String apellidoMaterno,
+    String numeroCel,
+  ) async {
+    await Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => EditUser(
+          idUsuario: idUsuario,
+          usuario: usuario,
+          nombre: nombre,
+          apellidoPaterno: apellidoPaterno,
+          apellidoMaterno: apellidoMaterno,
+          numeroCel: numeroCel,
+        ),
+      ),
+    );
+    await _fetchUsuarios();
+  }
 
   String _nombreCompleto(Map<String, dynamic> usuario) {
     return [
@@ -265,7 +288,14 @@ class _UsuariosManejoState extends State<UsuariosManejo> {
                                   );
 
                                   if (idUsuario != null) {
-                                    _actualizarDatos(idUsuario);
+                                    _actualizarDatos(
+                                      usuario['idUsuario'],
+                                      usuario['usuario'],
+                                      usuario['nombre'],
+                                      usuario['apellidoPaterno'],
+                                      usuario['apellidoMaterno'],
+                                      usuario['numeroCel'] ?? '',
+                                    );
                                   }
                                 },
                               ),
