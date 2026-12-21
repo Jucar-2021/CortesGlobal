@@ -25,10 +25,47 @@ class EditUser extends StatefulWidget {
 }
 
 class _EditUserState extends State<EditUser> {
+  final ApiService apiService = ApiService();
+  late final UserAdminApi userAdminApi;
+
+  final TextEditingController idUsuarioController = TextEditingController();
+  final TextEditingController usuarioController = TextEditingController();
+  final TextEditingController nombreController = TextEditingController();
+  final TextEditingController apellidoPaternoController =
+      TextEditingController();
+  final TextEditingController apellidoMaternoController =
+      TextEditingController();
+  final TextEditingController numeroCelController = TextEditingController();
+
+  //Vaniables para adlmacenar los datos del usuario a editar
+
+  late String newNombre;
+  late String newApellidoPaterno;
+  late String newApellidoMaterno;
+  late String newNumeroCel;
+
+  @override
+  void initState() {
+    super.initState();
+    userAdminApi = UserAdminApi(apiService);
+    idUsuarioController.text = widget.idUsuario.toString();
+    usuarioController.text = widget.usuario;
+    nombreController.text = widget.nombre;
+    apellidoPaternoController.text = widget.apellidoPaterno;
+    apellidoMaternoController.text = widget.apellidoMaterno;
+    numeroCelController.text = widget.numeroCel;
+  }
+
+  Future<void> upDateUser() async {
+    try {} catch (e) {}
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Edit User')),
+      appBar: AppBar(
+        title: const Text('Editar Usuario', style: TextStyle(fontSize: 20)),
+      ),
       body: Column(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         mainAxisSize: MainAxisSize.max,
